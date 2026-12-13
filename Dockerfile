@@ -42,6 +42,7 @@ RUN addgroup -g 1001 stackweaver && \
 RUN mkdir -p /var/cache/stackweaver-launcher && chown stackweaver:stackweaver /var/cache/stackweaver-launcher
 
 COPY --from=builder /app/stackweaver-launcher /usr/local/bin/stackweaver-launcher
+COPY runner-images/opentofu/recovery/ /usr/share/stackweaver/recovery/
 
 USER stackweaver
 WORKDIR /home/stackweaver
