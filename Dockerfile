@@ -31,7 +31,8 @@ FROM cgr.dev/chainguard/wolfi-base@sha256:08fde33c72c0d405d41a7176291e445d12572c
 # What the launcher process itself runs: git and cosign for the populator's cache verifiers
 # (#933, D7), and nftables and iptables for the container driver's one-shot jobs-network firewall
 # writer, which runs this image with /bin/sh (#933, D5; OD15).
-RUN apk add --no-cache ca-certificates git cosign iptables ip6tables nftables
+RUN apk add --no-cache ca-certificates git openssh-client cosign iptables ip6tables nftables
+RUN ssh -V
 
 # The same uid 1001 as the job images, so a shared cache volume stays readable.
 RUN addgroup -g 1001 stackweaver && \
