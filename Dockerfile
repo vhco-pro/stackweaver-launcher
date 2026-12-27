@@ -39,12 +39,19 @@ RUN addgroup -g 1001 stackweaver && \
 
 # The launcher's node-local, read-only cache copy (RUNNER_CACHE_DIR): owned by the image's user, so
 # a named volume mounted here starts out writable by the launcher.
-RUN mkdir -p /var/cache/stackweaver-launcher && chown stackweaver:stackweaver /var/cache/stackweaver-launcher
+# A platform may run the image as a uid of its own choosing, always with the root group (OpenShift's
+# restricted-v2), so what the image makes for writing belongs to that group with the owner's
+# permissions. scripts/image-identity-check.sh holds every image to it.
+RUN mkdir -p /var/cache/stackweaver-launcher && \
+    chown stackweaver /var/cache/stackweaver-launcher && \
+    chgrp -R 0 /home/stackweaver /var/cache/stackweaver-launcher && \
+    chmod -R g=u /home/stackweaver /var/cache/stackweaver-launcher
 
 COPY --from=builder /app/stackweaver-launcher /usr/local/bin/stackweaver-launcher
 COPY runner-images/opentofu/recovery/ /usr/share/stackweaver/recovery/
 
-USER stackweaver
+# By number, so that a pod can tell the user is not root (runAsNonRoot).
+USER 1001
 WORKDIR /home/stackweaver
 
 # `stackweaver-launcher healthcheck` answers from the launcher's /readyz.
