@@ -15,8 +15,6 @@ The launcher for the [Stackweaver](https://stackweaver.sh) DevOps platform.
 
 </div>
 
-This is the public release repository for the Stackweaver Launcher. It is published from the Stackweaver source tree on every release. See the [release sync architecture](https://stackweaver.sh/docs/security/sync-architecture) for how releases are built, signed, and mirrored here.
-
 ## Overview
 
 A launcher registers with a Stackweaver agent pool or hosted capacity, claims OpenTofu runs, Ansible jobs and sync work, and starts each one in its own job container, Kubernetes pod or, on a Linux host without Docker, a local process using the host's own OpenTofu and Ansible.
